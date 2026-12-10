@@ -48,7 +48,10 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
 .hero-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;align-items:end}
 .kick{color:var(--acc);font-weight:500;margin:0 0 14px}
 .hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800}
-.intro{font-size:17px;color:var(--mute);margin:0;max-width:56ch}
+.intro{font-size:17px;color:var(--mute);margin:0;padding-left:1.2em;max-width:56ch}
+.intro li{margin:4px 0}
+.intro li::marker{color:var(--acc)}
+.intro strong{color:var(--ink);font-weight:600}
 .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
 .shot{margin:0;border:1px solid var(--rule);background:var(--panel);display:flex;flex-direction:column;color:var(--ink);text-decoration:none}
 .shot:hover,.shot:focus-visible{border-color:var(--acc);color:var(--ink)}
@@ -67,7 +70,13 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
       <p class="kick">Mechanical engineering · CAD · design and build</p>
       <h1>Shin-Hung, (Jack) Lin</h1>
     </div>
-    <p class="intro">B.S. Mechanical Engineering, Illinois Institute of Technology, May 2027. Four engineering projects, taken from CAD and analysis through fabrication and testing: MATLAB modeling, ANSYS thermal simulation, laser cutting and Arduino control.</p>
+    <ul class="intro">
+      <li>B.S. Mechanical Engineering, Illinois Institute of Technology, May 2027</li>
+      <li>A.S. Mechanical Engineering, Green River College, 2025</li>
+      <li>CAD in <strong>Autodesk Inventor</strong> and <strong>SolidWorks</strong></li>
+      <li>Analysis: MATLAB modeling, ANSYS thermal simulation</li>
+      <li>Build and test: laser cutting, Arduino control</li>
+    </ul>
   </div>
   <div class="strip">
     <a class="shot" href="#mudskipper"><img src="img/mudskipper-top.jpg" alt="Mudskipper walking robot with white fins and an Arduino on top"><span class="cap"><b>33 s</b><span>Mudskipper robot, fastest of 90</span></span></a>

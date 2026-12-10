@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Lin engineering portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16181b,#eceae4);--mute:light-dark(#4b5058,#a9adb3);--rule:light-dark(#16181b,#eceae4);--soft:light-dark(#d8d5cc,#33373c);--panel:light-dark(#f4f2ec,#1b1e21);--acc:light-dark(#c2410c,#f2803f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+img{max-width:100%;display:block}
+a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;min-height:60px}
+.brand{font-family:Montserrat,sans-serif;font-weight:800;font-size:17px;color:var(--ink);text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px}
+.links a{color:var(--mute);text-decoration:none;font-weight:500;padding:10px 0}
+.links a:hover{color:var(--acc)}
+</style>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Jack Lin</a>
+    <div class="links">
+      <a href="#mudskipper">Mudskipper</a>
+      <a href="#trebuchet">Trebuchet</a>
+      <a href="#chair">Chair</a>
+      <a href="#cooling">Cooling plate</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(28px,4vw,48px)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.kick{color:var(--acc);font-weight:500;margin:0 0 14px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800}
+.intro{font-size:17px;color:var(--mute);margin:0;max-width:56ch}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
+.shot{margin:0;border:1px solid var(--rule);background:var(--panel);display:flex;flex-direction:column}
+.shot img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.shot figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px;border-top:1px solid var(--rule)}
+.shot b{font-family:Montserrat,sans-serif;font-size:clamp(22px,2.4vw,30px);white-space:nowrap}
+.shot span{color:var(--mute);font-size:14px;text-align:right}
+@media(max-width:800px){.hero-top{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.strip .shot:first-child{grid-column:1/-1}}
+@media(max-width:480px){.strip{grid-template-columns:1fr}}
+</style>
+<header class="hero wrap" id="top">
+  <div class="hero-top">
+    <div>
+      <p class="kick">Mechanical engineering · CAD · design and build</p>
+      <h1>Shin-Hung, (Jack) Lin</h1>
+    </div>
+    <p class="intro">B.S. Mechanical Engineering, Illinois Institute of Technology, May 2027. Four engineering projects, taken from CAD and analysis through fabrication and testing: MATLAB modeling, ANSYS thermal simulation, laser cutting and Arduino control.</p>
+  </div>
+  <div class="strip">
+    <figure class="shot"><img src="img/mudskipper-top.jpg" alt="Mudskipper walking robot with white fins and an Arduino on top"><figcaption><b>33 s</b><span>Mudskipper robot, fastest of 90</span></figcaption></figure>
+    <figure class="shot"><img src="img/trebuchet-photo.jpg" alt="Cardboard trebuchet set up on a campus lawn" style="object-position:50% 70%"><figcaption><b>13 m</b><span>Trebuchet throw, 27 g projectile</span></figcaption></figure>
+    <figure class="shot"><img src="img/chair-seat.jpg" alt="Laser-cut foam core chair with a rounded seat" style="object-position:50% 40%"><figcaption><b>200 lb</b><span>Held by a chair under 500 g</span></figcaption></figure>
+  </div>
+</header>
+
+<style>
+.proj{border-top:1px solid var(--rule)}
+.proj .wrap{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:28px}
+.head h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+.tag{color:var(--mute);font-size:15px}
+.sub{color:var(--mute);font-size:17px;margin:-16px 0 28px}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;align-items:start}
+.flip .text{order:2}
+.text dl{margin:0;display:grid;gap:18px}
+.text dt{color:var(--acc);font-weight:500;font-size:15px}
+.text dd{margin:2px 0 0;max-width:62ch}
+.pics{display:grid;gap:14px}
+.pics.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pics img{width:100%;height:100%;object-fit:cover;border:1px solid var(--rule);background:var(--panel)}
+.pics .cad{background:#2f3542;object-fit:contain}
+.block{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);margin-top:28px}
+.block div{padding:12px 14px;border-left:1px solid var(--rule)}
+.block div:first-child{border-left:0}
+.block small{display:block;color:var(--mute);font-size:13px}
+.block strong{font-family:Montserrat,sans-serif;font-size:clamp(17px,1.8vw,21px);font-weight:700;white-space:nowrap}
+@media(max-width:860px){.body{grid-template-columns:1fr}.flip .text{order:0}}
+@media(max-width:560px){.block{grid-template-columns:1fr 1fr}.block div:nth-child(3){border-left:0}.block div:nth-child(n+3){border-top:1px solid var(--rule)}}
+</style>
+
+<section class="proj" id="mudskipper" aria-labelledby="h-mud">
+  <div class="wrap">
+    <div class="head"><h2 id="h-mud">Bio-inspired mudskipper robot</h2><span class="tag">MMAE 232 Design for Innovation · Fall 2026</span></div>
+    <p class="sub">Autodesk Inventor · Arduino Uno R3 · single continuous-rotation servo</p>
+    <div class="body">
+      <div class="text">
+        <dl>
+          <div><dt>The problem</dt><dd>Design a robot inspired by an animal that walks 5 m down a course and back.</dd></div>
+          <div><dt>Concept selection</dt><dd>Compared an ant-style hexapod with a mudskipper, which drags itself forward on its front fins. I chose the mudskipper because it was lighter, needed fewer servos, kept its center of mass farther inside its contact polygon, and had a higher safety factor on its most heavily loaded servo.</dd></div>
+          <div><dt>Approach</dt><dd>One continuous servo drives both fins through a gear train, so the whole gait comes from a single motor. I modeled every part in Inventor and wrote the servo code for an Arduino Uno R3.</dd></div>
+          <div><dt>Result</dt><dd>Fastest run in a class of 90: 5 m down and back in 33 s, and full marks on the test.</dd></div>
+        </dl>
+      </div>
+      <div class="pics">
+        <img class="cad" src="img/mudskipper-cad.jpg" alt="Inventor CAD model of the mudskipper robot with gear train and fins">
+        <img src="img/mudskipper-photo.jpg" alt="The built mudskipper robot with wiring and Arduino board">
+      </div>
+    </div>
+    <div class="block">
+      <div><small>Course</small><strong>5 m and back</strong></div>
+      <div><small>Actuators</small><strong>1 servo</strong></div>
+      <div><small>Controller</small><strong>Arduino Uno R3</strong></div>
+      <div><small>Fastest of 90</small><strong>33 s</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="proj flip" id="trebuchet" aria-labelledby="h-treb">
+  <div class="wrap">
+    <div class="head"><h2 id="h-treb">Servo-triggered trebuchet</h2><span class="tag">MMAE 232 Design for Innovation · Fall 2026</span></div>
+    <p class="sub">Team of 3 · I led most of the design and the build · Autodesk Inventor, MATLAB, Arduino</p>
+    <div class="body">
+      <div class="text">
+        <dl>
+          <div><dt>The problem</dt><dd>Design and build a trebuchet that throws a projectile as far and as reliably as possible, with a release trigger.</dd></div>
+          <div><dt>Approach</dt><dd>Modeled the arm's release angle in MATLAB to find where the projectile should let go. Designed the frame and arm in Inventor. Fired it with a servo trigger controlled by an Arduino.</dd></div>
+          <div><dt>What went wrong</dt><dd>In testing, the release kept catching on the trigger. We redesigned it as a hook: a rope holds the arm down, the servo turns, the rope slides off, and the arm fires cleanly.</dd></div>
+          <div><dt>Result</dt><dd>Threw a 27 g projectile 13 m and earned full credit on the launch.</dd></div>
+        </dl>
+      </div>
+      <div class="pics two">
+        <img class="cad" src="img/trebuchet-cad.jpg" alt="Inventor render of the trebuchet frame and throwing arm">
+        <img src="img/trebuchet-photo.jpg" alt="The built trebuchet on the launch field">
+      </div>
+    </div>
+    <div class="block">
+      <div><small>Range</small><strong>13 m</strong></div>
+      <div><small>Projectile</small><strong>27 g</strong></div>
+      <div><small>Trigger</small><strong>Servo + hook</strong></div>
+      <div><small>Grade on launch</small><strong>Full credit</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="chair" aria-labelledby="h-chair">
+  <div class="wrap">
+    <div class="head"><h2 id="h-chair">Sustainable slot-joint chair</h2><span class="tag">MMAE 232 Design for Innovation · Fall 2026</span></div>
+    <p class="sub">Solo project · Autodesk Inventor · laser-cut foam core board</p>
+    <div class="body">
+      <div class="text">
+        <dl>
+          <div><dt>The problem</dt><dd>Build a full-size chair from foam core board that holds an adult, using no glue and no fasteners. Every joint has to be a slot.</dd></div>
+          <div><dt>Approach</dt><dd>Modeled every part in Inventor and laser-cut them. Used crossed legs so the load is shared between braced panels. Sized the slots for a snug fit so the parts lock together under load.</dd></div>
+          <div><dt>What went wrong</dt><dd>The first cut's slots were too loose, so the parts kept slipping apart. I narrowed every slot by 0.5 mm and recut the parts, and they locked together without glue.</dd></div>
+          <div><dt>Result</dt><dd>Under 500 g, held 200 lb. My professor sat on it and estimated it could take another 30–40 lb.</dd></div>
+        </dl>
+      </div>
+      <div class="pics two">
+        <img src="img/chair-frame.jpg" alt="Crossed-leg frame of the foam core chair before the seat">
+        <img src="img/chair-seat.jpg" alt="Finished foam core chair with rounded seat and lattice back">
+      </div>
+    </div>
+    <div class="block">
+      <div><small>Mass</small><strong>&lt; 500 g</strong></div>
+      <div><small>Load held</small><strong>200 lb</strong></div>
+      <div><small>Fasteners or glue</small><strong>None</strong></div>
+      <div><small>Fabrication</small><strong>Laser-cut</strong></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cool .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 56px}
+.cool dl{display:contents}
+@media(max-width:760px){.cool .cols{grid-template-columns:1fr}}
+</style>
+<section class="proj cool" id="cooling" aria-labelledby="h-cool">
+  <div class="wrap">
+    <div class="head"><h2 id="h-cool">Battery cooling plate material</h2><span class="tag">IIT Motorsports · Formula SAE EV · Jan–Jun 2026</span></div>
+    <p class="sub">Team project · my role: material research, heat-transfer calc, CAD support · ANSYS Discovery</p>
+    <div class="text cols">
+      <dl>
+        <div><dt>The problem</dt><dd>Pick a cooling plate material for the car's battery pack that spreads heat well, stays as light as possible, and fits a tight team budget.</dd></div>
+        <div><dt>The trade-off</dt><dd>Cooling performance against weight, with budget as a hard limit. Graphite sheet gave the best balance the team could afford.</dd></div>
+        <div><dt>My contribution</dt><dd>Researched candidate materials and recommended one. Ran a heat-transfer calculation on the plate, used ANSYS Discovery for thermal simulation, and helped build a small CAD model.</dd></div>
+        <div><dt>Result</dt><dd>Presented the graphite-sheet recommendation at the end-of-semester design review.</dd></div>
+      </dl>
+    </div>
+    <div class="block">
+      <div><small>Selected</small><strong>Graphite sheet</strong></div>
+      <div><small>Criteria</small><strong>Heat vs. weight</strong></div>
+      <div><small>Simulation</small><strong>ANSYS Discovery</strong></div>
+      <div><small>Outcome</small><strong>Design review</strong></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--panel);border-top:1px solid var(--rule)}
+.foot .wrap{padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px}
+.foot h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:12px}
+.foot p{margin:0 0 6px;color:var(--mute)}
+.contact{display:grid;gap:12px;align-content:start}
+.contact div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;border-bottom:1px solid var(--soft);padding-bottom:10px}
+.contact span{color:var(--mute)}
+.contact a,.contact b{font-weight:500;overflow-wrap:anywhere}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.tools li{border:1px solid var(--rule);padding:6px 12px;font-size:14px;background:var(--bg)}
+@media(max-width:760px){.foot .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk</h2>
+      <p>Graduating May 2027 with a B.S. in Mechanical Engineering from Illinois Tech.</p>
+      <ul class="tools" aria-label="Tools">
+        <li>Autodesk Inventor</li><li>SolidWorks</li><li>Mastercam</li><li>ANSYS Discovery</li><li>MATLAB</li><li>Arduino</li><li>Excel</li>
+      </ul>
+      <p style="margin-top:14px">Languages: English, Mandarin, German (beginner)</p>
+    </div>
+    <div class="contact">
+      <div><span>Email</span><a href="mailto:jacklin5108@gmail.com">jacklin5108@gmail.com</a></div>
+      <div><span>Phone</span><b>206-931-3791</b></div>
+      <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/shinhunglin71a127369">linkedin.com/in/shinhunglin71a127369</a></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -10,7 +10,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16181b,#eceae4);--mute:light-dark(#4b5058,#a9adb3);--rule:light-dark(#16181b,#eceae4);--soft:light-dark(#d8d5cc,#33373c);--panel:light-dark(#f4f2ec,#1b1e21);--acc:light-dark(#c2410c,#f2803f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Roboto,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 img{max-width:100%;display:block}
@@ -49,11 +50,14 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
 .hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800}
 .intro{font-size:17px;color:var(--mute);margin:0;max-width:56ch}
 .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
-.shot{margin:0;border:1px solid var(--rule);background:var(--panel);display:flex;flex-direction:column}
+.shot{margin:0;border:1px solid var(--rule);background:var(--panel);display:flex;flex-direction:column;color:var(--ink);text-decoration:none}
+.shot:hover,.shot:focus-visible{border-color:var(--acc);color:var(--ink)}
+.shot:hover .cap span::after,.shot:focus-visible .cap span::after{opacity:1;transform:none}
 .shot img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.shot figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px;border-top:1px solid var(--rule)}
+.shot .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px;border-top:1px solid var(--rule)}
 .shot b{font-family:Montserrat,sans-serif;font-size:clamp(22px,2.4vw,30px);white-space:nowrap}
-.shot span{color:var(--mute);font-size:14px;text-align:right}
+.shot .cap span{color:var(--mute);font-size:14px;text-align:right}
+.shot .cap span::after{content:" \2192";display:inline-block;color:var(--acc);opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s}
 @media(max-width:800px){.hero-top{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.strip .shot:first-child{grid-column:1/-1}}
 @media(max-width:480px){.strip{grid-template-columns:1fr}}
 </style>
@@ -66,9 +70,9 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
     <p class="intro">B.S. Mechanical Engineering, Illinois Institute of Technology, May 2027. Four engineering projects, taken from CAD and analysis through fabrication and testing: MATLAB modeling, ANSYS thermal simulation, laser cutting and Arduino control.</p>
   </div>
   <div class="strip">
-    <figure class="shot"><img src="img/mudskipper-top.jpg" alt="Mudskipper walking robot with white fins and an Arduino on top"><figcaption><b>33 s</b><span>Mudskipper robot, fastest of 90</span></figcaption></figure>
-    <figure class="shot"><img src="img/trebuchet-photo.jpg" alt="Cardboard trebuchet set up on a campus lawn" style="object-position:50% 70%"><figcaption><b>13 m</b><span>Trebuchet throw, 27 g projectile</span></figcaption></figure>
-    <figure class="shot"><img src="img/chair-seat.jpg" alt="Laser-cut foam core chair with a rounded seat" style="object-position:50% 40%"><figcaption><b>200 lb</b><span>Held by a chair under 500 g</span></figcaption></figure>
+    <a class="shot" href="#mudskipper"><img src="img/mudskipper-top.jpg" alt="Mudskipper walking robot with white fins and an Arduino on top"><span class="cap"><b>33 s</b><span>Mudskipper robot, fastest of 90</span></span></a>
+    <a class="shot" href="#trebuchet"><img src="img/trebuchet-photo.jpg" alt="Cardboard trebuchet set up on a campus lawn" style="object-position:50% 70%"><span class="cap"><b>13 m</b><span>Trebuchet throw, 27 g projectile</span></span></a>
+    <a class="shot" href="#chair"><img src="img/chair-seat.jpg" alt="Laser-cut foam core chair with a rounded seat" style="object-position:50% 40%"><span class="cap"><b>200 lb</b><span>Held by a chair under 500 g</span></span></a>
   </div>
 </header>
 

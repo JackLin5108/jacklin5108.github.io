@@ -19,6 +19,9 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+function imgFallback(i){var exts=['png','jpg','jpeg','PNG','JPG'];var k=+(i.dataset.k||0)+1;i.dataset.k=k;var base=i.getAttribute('src').replace(/\.[^.\/]+$/,'');if(k<exts.length){i.src=base+'.'+exts[k];}else{var d=document.createElement('div');d.className='miss';d.textContent='Image missing: '+base.split('/').pop();i.replaceWith(d);}}
+</script>
 </head>
 <body>
 
@@ -34,6 +37,7 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
   <div class="wrap">
     <a class="brand" href="#top">Jack Lin</a>
     <div class="links">
+      <a href="#wing">Rear wing</a>
       <a href="#mudskipper">Mudskipper</a>
       <a href="#trebuchet">Trebuchet</a>
       <a href="#chair">Chair</a>
@@ -52,17 +56,27 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
 .intro li{margin:4px 0}
 .intro li::marker{color:var(--acc)}
 .intro strong{color:var(--ink);font-weight:600}
-.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
+.hero-vid{margin:clamp(28px,4vw,48px) 0 0;border:1px solid var(--rule);background:#0b0d10;position:relative}
+.hero-vid video{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;background:#0b0d10}
+.hero-vid figcaption{border-top:1px solid var(--rule);background:var(--panel)}
+.hero-vid a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;padding:12px 14px;color:var(--ink);text-decoration:none}
+.hero-vid a:hover b{color:var(--acc)}
+.hero-vid b{font-family:Montserrat,sans-serif;font-size:clamp(18px,2vw,22px)}
+.hero-vid span{color:var(--mute);font-size:14px}
+.hero-vid span::after{content:" \2192";color:var(--acc)}
+@media(max-width:600px){.hero-vid video{aspect-ratio:16/10}}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
 .shot{margin:0;border:1px solid var(--rule);background:var(--panel);display:flex;flex-direction:column;color:var(--ink);text-decoration:none}
 .shot:hover,.shot:focus-visible{border-color:var(--acc);color:var(--ink)}
 .shot:hover .cap span::after,.shot:focus-visible .cap span::after{opacity:1;transform:none}
 .shot img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.shot .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px;border-top:1px solid var(--rule)}
+.shot .cap{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px 12px;border-top:1px solid var(--rule)}
 .shot b{font-family:Montserrat,sans-serif;font-size:clamp(22px,2.4vw,30px);white-space:nowrap}
-.shot .cap span{color:var(--mute);font-size:14px;text-align:right}
+.shot .cap span{color:var(--mute);font-size:14px;line-height:1.35}
 .shot .cap span::after{content:" \2192";display:inline-block;color:var(--acc);opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s}
-@media(max-width:800px){.hero-top{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.strip .shot:first-child{grid-column:1/-1}}
-@media(max-width:480px){.strip{grid-template-columns:1fr}}
+@media(max-width:900px){.strip{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.hero-top{grid-template-columns:1fr}}
+@media(max-width:600px){.strip{gap:10px}.shot .cap{padding:8px 10px 10px}.shot .cap span{font-size:13px}.links{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:18px;padding-bottom:2px}.links a{flex:none;padding:6px 0}.nav .wrap{min-height:52px;padding-top:6px;padding-bottom:4px}}
 </style>
 <header class="hero wrap" id="top">
   <div class="hero-top">
@@ -74,11 +88,19 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
       <li>B.S. Mechanical Engineering, Illinois Institute of Technology, May 2027</li>
       <li>A.S. Mechanical Engineering, Green River College, 2025</li>
       <li>CAD in <strong>Autodesk Inventor</strong> and <strong>SolidWorks</strong></li>
-      <li>Analysis: MATLAB modeling, ANSYS thermal simulation</li>
+      <li>Analysis: Ansys Fluent CFD, XFOIL, MATLAB modeling, ANSYS thermal simulation</li>
       <li>Build and test: laser cutting, Arduino control</li>
     </ul>
   </div>
+  <figure class="hero-vid">
+    <video id="heroVid" autoplay muted loop playsinline preload="auto" aria-label="CFD pathlines flowing over the Camry with the rear wing">
+      <source src="media/Camry_wing_6deg_vid.mp4" type="video/mp4">
+      <source src="media/Camry_wing_6deg_vid.mov" type="video/quicktime">
+    </video>
+    <figcaption><a href="#wing"><b>Rear wing CFD study</b><span>+94 lbf downforce for +16 lbf drag at 70 mph</span></a></figcaption>
+  </figure>
   <div class="strip">
+    <a class="shot" href="#wing"><img src="img/wing/Camry_Wing_Render.png" onerror="imgFallback(this)" alt="Render of the Camry with the S1223 rear wing"><span class="cap"><b>+94 lbf</b><span>Rear wing downforce, CFD at 70 mph</span></span></a>
     <a class="shot" href="#mudskipper"><img src="img/mudskipper-top.jpg" alt="Mudskipper walking robot with white fins and an Arduino on top"><span class="cap"><b>33 s</b><span>Mudskipper robot, fastest of 90</span></span></a>
     <a class="shot" href="#trebuchet"><img src="img/trebuchet-photo.jpg" alt="Cardboard trebuchet set up on a campus lawn" style="object-position:50% 70%"><span class="cap"><b>13 m</b><span>Trebuchet throw, 27 g projectile</span></span></a>
     <a class="shot" href="#chair"><img src="img/chair-seat.jpg" alt="Laser-cut foam core chair with a rounded seat" style="object-position:50% 40%"><span class="cap"><b>200 lb</b><span>Held by a chair under 500 g</span></span></a>
@@ -94,6 +116,8 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
 .sub{color:var(--mute);font-size:17px;margin:-16px 0 28px}
 .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;align-items:start}
 .flip .text{order:2}
+.role{margin:-18px 0 26px;font-size:15px;max-width:78ch}
+.role b{color:var(--acc);font-weight:500;margin-right:6px}
 .text dl{margin:0;display:grid;gap:18px}
 .text dt{color:var(--acc);font-weight:500;font-size:15px}
 .text dd{margin:2px 0 0;max-width:62ch}
@@ -110,10 +134,247 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
 @media(max-width:560px){.block{grid-template-columns:1fr 1fr}.block div:nth-child(3){border-left:0}.block div:nth-child(n+3){border-top:1px solid var(--rule)}}
 </style>
 
+<style>
+.viewer3d{margin:16px 0 0;border:1px solid var(--rule);background:var(--panel)}
+.viewer3d model-viewer{display:block;width:100%;height:clamp(280px,42vw,460px);background:var(--panel);--poster-color:transparent}
+.viewer3d p{margin:0;padding:10px 14px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+.zoomable{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(10,12,14,.92);display:flex;align-items:center;justify-content:center;padding:56px 16px 16px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border:0}
+.lb button{position:absolute;top:10px;right:12px;min-width:44px;min-height:44px;font:500 15px Roboto,sans-serif;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.5);padding:0 14px;cursor:pointer}
+.lb button:focus-visible{outline:2px solid #f2803f;outline-offset:2px}
+.wing .note{border-left:3px solid var(--acc);background:var(--panel);padding:12px 16px;margin:0 0 32px;max-width:78ch;font-size:15px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:0}
+.pair figure,.one{margin:0}
+.pair video{display:block;width:100%;border:1px solid var(--rule);background:#0b0d10;aspect-ratio:16/9;object-fit:cover}
+.pair img,.one img,.plots img{width:100%;border:1px solid var(--rule);background:var(--panel)}
+.wing figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.step{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px 40px;padding:28px 0;border-top:1px solid var(--soft)}
+.step h3{font-size:clamp(20px,2.2vw,24px);font-weight:700}
+.step .k{display:block;color:var(--acc);font-weight:500;font-size:14px;font-family:Roboto,sans-serif;letter-spacing:0;margin-bottom:6px}
+.step p{margin:0 0 12px;max-width:70ch}
+.step ul{margin:0 0 12px;padding-left:1.2em;max-width:70ch}
+.step li{margin:3px 0}
+.tbl{overflow-x:auto;margin:6px 0 14px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{border-bottom:1px solid var(--soft);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{font-weight:500;color:var(--mute);border-bottom:1px solid var(--rule)}
+.tbl td.n,.tbl th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px;margin:4px 0 18px}
+.big div{border:1px solid var(--rule);padding:14px 16px}
+.big strong{display:block;font-family:Montserrat,sans-serif;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.1;white-space:nowrap}
+.big span{color:var(--mute);font-size:14px}
+.bars{display:grid;gap:10px;margin:6px 0 16px;max-width:640px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;align-items:center;gap:10px;font-size:14px}
+.bar i{display:block;height:18px;background:var(--soft)}
+.bar i.c{background:var(--acc)}
+.bar b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bgrp{font-weight:500;margin-top:6px}
+.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plots figure{margin:0}
+.ok{color:light-dark(#15803d,#4ade80);font-weight:500;white-space:nowrap}
+.no{color:var(--acc);font-weight:500;white-space:nowrap}
+.shot .miss{min-height:0;aspect-ratio:4/3}
+.miss{display:flex;align-items:center;justify-content:center;text-align:center;min-height:180px;border:1.5px dashed var(--mute);background:var(--panel);color:var(--mute);font-size:13px;padding:12px;overflow-wrap:anywhere}
+@media(max-width:860px){.step{grid-template-columns:1fr}}
+@media(max-width:600px){.pair,.plots{grid-template-columns:1fr}.bar{grid-template-columns:7em minmax(0,1fr) 4.8em}}
+</style>
+<section class="proj wing" id="wing" aria-labelledby="h-wing">
+  <div class="wrap">
+    <div class="head"><h2 id="h-wing">Rear wing aerodynamic study, 2018 Toyota Camry</h2><span class="tag">Personal project · Dec 2026</span></div>
+    <p class="sub">CFD test campaign on my own car · Autodesk Inventor, MATLAB, XFOIL, Ansys Fluent</p>
+    <p class="role"><b>My role</b>Solo: wing and mount design, CFD setup and runs, and all of the analysis.</p>
+    <p class="note"><strong>Design study: the wing has not been built.</strong> The simplified Camry body was generated from published dimensions with AI-assisted scripting. The wing, the mounts, the CFD setup and all of the analysis are my own work.</p>
+
+    <div class="pair">
+      <figure><img src="img/wing/Camry_nowing_Render.png" onerror="imgFallback(this)" alt="Inventor render of the simplified Camry without a wing"><figcaption>Baseline: simplified Camry, no wing</figcaption></figure>
+      <figure><img src="img/wing/Camry_Wing_Render.png" onerror="imgFallback(this)" alt="Inventor render of the simplified Camry with the S1223 rear wing"><figcaption>Test configuration: S1223 wing at 6°</figcaption></figure>
+    </div>
+
+    <div class="viewer3d" id="v3d" hidden>
+      <model-viewer src="media/wing.glb" camera-controls auto-rotate auto-rotate-delay="1500" rotation-per-second="20deg" camera-orbit="50deg 70deg 9m" field-of-view="30deg" shadow-intensity="0.8" exposure="1" interaction-prompt="auto" alt="3D model of the simplified Camry with the S1223 rear wing in orange"></model-viewer>
+      <p>3D model: simplified Camry body with my S1223 wing, endplates and stanchions (orange). Drag to rotate, scroll or pinch to zoom.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="k">The question</span>What does a rear wing actually do on my car?</h3>
+      <div>
+        <p>How much downforce does a rear wing add to a 2018 Camry at highway speed, what does it cost in drag, and how close does a hand calculation get to a full-car simulation?</p>
+        <p><strong>Wing:</strong> Selig S1223 airfoil mounted upside down at 6°, 200 mm chord, 1200 mm span, 4 mm endplates, 2 stanchions, modeled in Autodesk Inventor. The leading edge sits at about 40% of the trunk-to-roof height.</p>
+        <p><strong>Airfoil choice:</strong> I compared NACA 4412 and S1223 using XFOIL data (Re 500k, Ncrit 9). I picked the S1223 because it gives more downforce at every angle and its efficiency drops off more gently.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="k">Prediction</span>Hand calc before any CFD</h3>
+      <div>
+        <p>MATLAB model of the isolated wing with induced drag (aspect ratio 6, span efficiency 0.9), at 6° and 70 mph:</p>
+        <div class="tbl"><table>
+          <thead><tr><th>Airfoil</th><th class="n">Downforce</th><th class="n">Drag</th></tr></thead>
+          <tbody>
+            <tr><td>Selig S1223 (chosen)</td><td class="n">59 lbf</td><td class="n">7.0 lbf</td></tr>
+            <tr><td>NACA 4412</td><td class="n">36 lbf</td><td class="n">2.7 lbf</td></tr>
+          </tbody>
+        </table></div>
+        <p>S1223 lift-to-drag ratio: 8.5.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="k">Tool check</span>Checking Fluent before trusting it</h3>
+      <div>
+        <p>Before the full-car runs, I ran a 2D NACA 4412 in Ansys Fluent and compared it to XFOIL at 0°:</p>
+        <div class="tbl"><table>
+          <thead><tr><th>Quantity</th><th class="n">Ansys Fluent</th><th class="n">XFOIL</th></tr></thead>
+          <tbody>
+            <tr><td>Lift coefficient, C<sub>l</sub></td><td class="n">0.395</td><td class="n">0.474</td></tr>
+            <tr><td>Drag coefficient, C<sub>d</sub></td><td class="n">0.0133</td><td class="n">0.0070</td></tr>
+          </tbody>
+        </table></div>
+        <p>The gap has a known cause: Fluent's k-ω SST model treats the flow as fully turbulent, while XFOIL models a laminar run before transition. That means lower lift and higher drag in Fluent, which is the direction I saw.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="k">Controlled test</span>Two runs, one variable</h3>
+      <div>
+        <p>Two 3D half-car CFD runs in Ansys Fluent with a symmetry plane, identical except that the wing and stanchions are present in one and removed in the other.</p>
+        <div class="tbl"><table>
+          <thead><tr><th>Setting</th><th>With wing</th><th>No wing</th></tr></thead>
+          <tbody>
+            <tr><td>Speed</td><td colspan="2">70 mph (31.3 m/s), moving ground</td></tr>
+            <tr><td>Turbulence model</td><td colspan="2">k-ω SST</td></tr>
+            <tr><td>Mesh</td><td colspan="2">Poly-hexcore, 5 boundary layers</td></tr>
+            <tr><td>Iterations</td><td colspan="2">500</td></tr>
+            <tr><td>Fluid volume</td><td>845.05 m³</td><td>845.05 m³</td></tr>
+            <tr><td>Cells</td><td>434,118</td><td>328,932</td></tr>
+            <tr><td>Min. orthogonal quality</td><td>0.14</td><td>0.21</td></tr>
+          </tbody>
+        </table></div>
+        <p>Identical fluid volume confirms both runs use the same domain. The difference in cell count is the extra refinement around the wing, kept under the student license limit of 512k cells.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="k">Data quality</span>Are the numbers settled?</h3>
+      <div>
+        <p>Residuals plateaued after about 150 iterations, with a repeating oscillation from vortex shedding in the wake. So I averaged the forces over the last 200 iterations, and checked that the average stayed the same over the last 100 and 300. With the wing, it held within 0.5 N. The no-wing lift wanders more, about ±15 N for the full car.</p>
+        <div class="plots">
+          <figure><img src="img/wing/Scaled_Residuals_6deg.png" onerror="imgFallback(this)" alt="Scaled residuals, with wing"><figcaption>Residuals, with wing</figcaption></figure>
+          <figure><img src="img/wing/Drag-rplot_6deg.png" onerror="imgFallback(this)" alt="Drag convergence, with wing"><figcaption>Drag, with wing</figcaption></figure>
+          <figure><img src="img/wing/lift-rplot_6deg.png" onerror="imgFallback(this)" alt="Lift convergence, with wing"><figcaption>Lift, with wing</figcaption></figure>
+          <figure><img src="img/wing/Scaled_Residuals_no_wing.png" onerror="imgFallback(this)" alt="Scaled residuals, no wing"><figcaption>Residuals, no wing</figcaption></figure>
+          <figure><img src="img/wing/drag-rplot_no_wing.png" onerror="imgFallback(this)" alt="Drag convergence, no wing"><figcaption>Drag, no wing</figcaption></figure>
+          <figure><img src="img/wing/lift-rplot_no_wing.png" onerror="imgFallback(this)" alt="Lift convergence, no wing"><figcaption>Lift, no wing</figcaption></figure>
+        </div>
+        <p style="margin-top:10px;font-size:14px;color:var(--mute)">Half-car values; negative lift is downforce.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="k">Result</span>The wing adds 94 lbf of downforce for 16 lbf of drag</h3>
+      <div>
+        <div class="big">
+          <div><strong>+94 lbf</strong><span>downforce (+420 N)</span></div>
+          <div><strong>+16 lbf</strong><span>drag (+71.7 N)</span></div>
+          <div><strong>5.9 : 1</strong><span>lbf downforce per lbf drag</span></div>
+        </div>
+        <div class="tbl"><table>
+          <thead><tr><th>Full car, 70 mph</th><th class="n">Drag</th><th class="n">Downforce</th></tr></thead>
+          <tbody>
+            <tr><td>No wing</td><td class="n">236.8 N (53.2 lbf)</td><td class="n">48 N (11 lbf)</td></tr>
+            <tr><td>With wing</td><td class="n">308.5 N (69.4 lbf)</td><td class="n">468 N (105 lbf)</td></tr>
+            <tr><td><strong>Wing effect</strong></td><td class="n"><strong>+71.7 N (+16 lbf)</strong></td><td class="n"><strong>+420 N (+94 lbf)</strong></td></tr>
+          </tbody>
+        </table></div>
+        <figure class="one"><img src="img/wing/plan_wing_side_profile.png" onerror="imgFallback(this)" alt="Centerline velocity slice of the whole car with the wing"><figcaption>Centerline velocity, whole car with wing</figcaption></figure>
+        <div class="pair" style="margin-top:14px">
+          <figure><img src="img/wing/Side_profile_no_wing_back_end.png" onerror="imgFallback(this)" alt="Velocity slice of the rear end without the wing"><figcaption>Rear end, no wing</figcaption></figure>
+          <figure><img src="img/wing/wing_specific_profile.png" onerror="imgFallback(this)" alt="Zoomed velocity slice around the wing showing fast flow underneath and separation on the rear underside"><figcaption>Around the wing: fast air underneath, separation on the rear half of the underside, wake angled upward</figcaption></figure>
+        </div>
+        <div class="pair" style="margin-top:14px">
+          <figure><video autoplay muted loop playsinline preload="metadata" aria-label="CFD pathlines over the car without the wing"><source src="media/Camry_nowing_vid.mp4" type="video/mp4"><source src="media/Camry_nowing_vid.mov" type="video/quicktime"></video><figcaption>Pathlines, no wing</figcaption></figure>
+          <figure><video autoplay muted loop playsinline preload="metadata" aria-label="CFD pathlines over the car with the wing"><source src="media/Camry_wing_6deg_vid.mp4" type="video/mp4"><source src="media/Camry_wing_6deg_vid.mov" type="video/quicktime"></video><figcaption>Pathlines, with wing</figcaption></figure>
+        </div>
+        <p style="margin-top:10px;font-size:14px;color:var(--mute)">The velocity slices all use the same 0–71.4 m/s color scale, so the rear-end pair compares directly.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="k">Result vs. prediction</span>CFD gave 60% more downforce and over double the drag</h3>
+      <div>
+        <div class="bars" aria-label="Hand-calc prediction compared with CFD result">
+          <div class="bgrp">Downforce</div>
+          <div class="bar"><span>Hand calc</span><i style="width:62.8%"></i><b>59 lbf</b></div>
+          <div class="bar"><span>CFD</span><i class="c" style="width:100%"></i><b>94 lbf</b></div>
+          <div class="bgrp">Drag</div>
+          <div class="bar"><span>Hand calc</span><i style="width:7.4%"></i><b>7.0 lbf</b></div>
+          <div class="bar"><span>CFD</span><i class="c" style="width:17%"></i><b>16 lbf</b></div>
+        </div>
+        <p>Two reasons explain the gap:</p>
+        <ul>
+          <li><strong>Wing–body interaction.</strong> The hand calc treats the wing alone. On the car, the wing also changes the flow over the trunk and in the wake.</li>
+          <li><strong>Flow separation.</strong> The close-up shows separation along the rear half of the wing's underside, which a 2D airfoil calc doesn't capture. Air under the wing runs at 40–55 m/s and above it at 20–25 m/s, and the wake leaves the trailing edge angled upward.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="k">Benchmark</span>How it compares with published data</h3>
+      <div>
+        <div class="tbl"><table>
+          <thead><tr><th>Check</th><th>Published</th><th>My CFD</th><th>Verdict</th></tr></thead>
+          <tbody>
+            <tr><td>Rear window flow (~25°)</td><td><a href="https://www.cfd-online.com/Wiki/Ahmed_body">Ahmed body experiments</a>: attached at 25°, fully separated above ~30°</td><td>Attached</td><td><span class="ok">Agrees</span></td></tr>
+            <tr><td>Wing + body vs. isolated wing</td><td><a href="https://doi.org/10.4271/920349">Katz &amp; Dykstra, SAE 920349 (1992)</a>: large wing–body interaction, considerably more downforce than the parts separately</td><td>More downforce on the car than the isolated-wing calc</td><td><span class="ok">Agrees</span></td></tr>
+            <tr><td>Wing height</td><td><a href="https://doi.org/10.1007/s12239-016-0039-4">Sedan rear-wing CFD study</a>: best downforce/drag at 39% of trunk-to-roof height</td><td>~40% (different car)</td><td><span class="ok">Close</span></td></tr>
+            <tr><td>Bare car</td><td>2018 Camry C<sub>d</sub> 0.27–0.32; real sedans make lift</td><td>C<sub>d</sub> ≈ 0.18 with slight downforce</td><td><span class="no">Disagrees</span></td></tr>
+          </tbody>
+        </table></div>
+        <p>The bare-car mismatch is expected: my body has a smooth flat floor and no wheel wells, mirrors, cooling flow or rotating wheels. Those errors mostly cancel when I subtract the no-wing run from the with-wing run, so <strong>the wing increment is the trustworthy result</strong>, not the absolute car numbers.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="k">Limitations</span>What this study can't tell me</h3>
+      <div>
+        <ul>
+          <li>Simplified body, not a scanned Camry.</li>
+          <li>No mesh independence study (student cell limit).</li>
+          <li>Steady RANS used on an unsteady wake.</li>
+          <li>Separation seen on one centerline slice only.</li>
+          <li>Only one case: 6° at 70 mph.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="k">Physical test plan</span>How I'd check it on the real car <span style="font-weight:500;font-size:15px;color:var(--mute)">(planned, not run)</span></h3>
+      <div>
+        <ul>
+          <li><strong>Tuft test:</strong> yarn tufts on the rear window and trunk, filmed from the back seat at 30, 45 and 55 mph with a separate driver, to check attached vs. separated flow against the CFD.</li>
+          <li><strong>Ride height at speed:</strong> first calibrate by adding known weights in the trunk and measuring how far the rear drops (N per mm). Then measure rear ride height at 70 mph with and without the wing to get downforce, and compare it to 94 lbf.</li>
+          <li><strong>Coastdown:</strong> 70 to 30 mph in both directions with GPS logging, to get the drag difference and compare it to +16 lbf.</li>
+        </ul>
+        <p><strong>What I'd do differently:</strong> get real test data from the car itself, starting with the calibrated ride-height test, since it's the most direct check of the downforce number.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <div><small>Downforce added</small><strong>+94 lbf</strong></div>
+      <div><small>Drag added</small><strong>+16 lbf</strong></div>
+      <div><small>Test speed</small><strong>70 mph</strong></div>
+      <div><small>Wing angle</small><strong>6°</strong></div>
+    </div>
+  </div>
+</section>
+
 <section class="proj" id="mudskipper" aria-labelledby="h-mud">
   <div class="wrap">
     <div class="head"><h2 id="h-mud">Bio-inspired mudskipper robot</h2><span class="tag">MMAE 232 Design for Innovation · Fall 2026</span></div>
     <p class="sub">Autodesk Inventor · Arduino Uno R3 · single continuous-rotation servo</p>
+    <p class="role"><b>My role</b>Solo: concept selection, CAD, gear train, Arduino code, build and testing.</p>
     <div class="body">
       <div class="text">
         <dl>
@@ -140,7 +401,8 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
 <section class="proj flip" id="trebuchet" aria-labelledby="h-treb">
   <div class="wrap">
     <div class="head"><h2 id="h-treb">Servo-triggered trebuchet</h2><span class="tag">MMAE 232 Design for Innovation · Fall 2026</span></div>
-    <p class="sub">Team of 3 · I led most of the design and the build · Autodesk Inventor, MATLAB, Arduino</p>
+    <p class="sub">Autodesk Inventor, MATLAB, Arduino</p>
+    <p class="role"><b>My role</b>Team of 3. I did nearly all of the design and the build.</p>
     <div class="body">
       <div class="text">
         <dl>
@@ -167,7 +429,8 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
 <section class="proj" id="chair" aria-labelledby="h-chair">
   <div class="wrap">
     <div class="head"><h2 id="h-chair">Sustainable slot-joint chair</h2><span class="tag">MMAE 232 Design for Innovation · Fall 2026</span></div>
-    <p class="sub">Solo project · Autodesk Inventor · laser-cut foam core board</p>
+    <p class="sub">Autodesk Inventor · laser-cut foam core board</p>
+    <p class="role"><b>My role</b>Solo: design, CAD and fabrication.</p>
     <div class="body">
       <div class="text">
         <dl>
@@ -199,7 +462,8 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
 <section class="proj cool" id="cooling" aria-labelledby="h-cool">
   <div class="wrap">
     <div class="head"><h2 id="h-cool">Battery cooling plate material</h2><span class="tag">IIT Motorsports · Formula SAE EV · Jan–Jun 2026</span></div>
-    <p class="sub">Team project · my role: material research, heat-transfer calc, CAD support · ANSYS Discovery</p>
+    <p class="sub">IIT Motorsports battery pack · ANSYS Discovery</p>
+    <p class="role"><b>My role</b>Team project. My part: material research, the heat-transfer calculation, and CAD support.</p>
     <div class="text cols">
       <dl>
         <div><dt>The problem</dt><dd>Pick a cooling plate material for the car's battery pack that spreads heat well, stays as light as possible, and fits a tight team budget.</dd></div>
@@ -236,7 +500,7 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
       <h2>Contact</h2>
       <p>Graduating May 2027 with a B.S. in Mechanical Engineering from Illinois Tech.</p>
       <ul class="tools" aria-label="Tools">
-        <li>Autodesk Inventor</li><li>SolidWorks</li><li>Mastercam</li><li>ANSYS Discovery</li><li>MATLAB</li><li>Arduino</li><li>Excel</li>
+        <li>Autodesk Inventor</li><li>SolidWorks</li><li>Mastercam</li><li>Ansys Fluent (CFD)</li><li>ANSYS Discovery</li><li>XFOIL</li><li>MATLAB</li><li>Arduino</li><li>Excel</li>
       </ul>
       <p style="margin-top:14px">Languages: English, Mandarin, German (beginner)</p>
     </div>
@@ -247,6 +511,8 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
     </div>
   </div>
 </footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged image"><button type="button" id="lbClose">Close</button><img id="lbImg" alt=""></div>
 
 <style>
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -270,7 +536,8 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
 <script>
 {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const items = document.querySelectorAll('.hero .kick, .hero h1, .intro, .shot, .head, .sub, .text, .pics, .block, .foot .wrap > div');
+  if (reduce) document.querySelectorAll('video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+  const items = document.querySelectorAll('.hero .kick, .hero h1, .intro, .hero-vid, .shot, .wing .note, .pair, .step, .head, .sub, .text, .pics, .block, .foot .wrap > div');
   items.forEach((el) => el.classList.add('rv'));
   document.querySelectorAll('.shot').forEach((el, i) => { el.style.transitionDelay = (0.15 + i * 0.12) + 's'; });
   document.querySelectorAll('.hero .kick, .hero h1, .intro').forEach((el, i) => { el.style.transitionDelay = (i * 0.08) + 's'; });
@@ -307,6 +574,29 @@ a{color:var(--acc)}a:hover{color:var(--ink)}a:focus-visible{outline:2px solid va
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('section[id], footer[id]').forEach((s) => spy.observe(s));
+
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbClose = document.getElementById('lbClose');
+  let lastFocus = null;
+  const closeLb = () => { lb.hidden = true; lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); };
+  document.querySelectorAll('.proj .pics img, .wing .pair img, .wing .one img, .wing .plots img').forEach((img) => {
+    img.classList.add('zoomable');
+    img.tabIndex = 0;
+    const open = () => { if (!img.currentSrc && !img.src) return; lastFocus = img; lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.hidden = false; lbClose.focus(); };
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+
+  fetch('media/wing.glb', { method: 'HEAD' }).then((r) => {
+    if (!r.ok) return;
+    const sc = document.createElement('script');
+    sc.type = 'module';
+    sc.src = 'https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
+    document.head.appendChild(sc);
+    document.getElementById('v3d').hidden = false;
+  }).catch(() => {});
 }
 </script>
 </body>

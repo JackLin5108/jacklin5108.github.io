@@ -405,7 +405,7 @@ details.more>summary:focus-visible{outline:2px solid var(--acc);outline-offset:4
           <div><dt>Result</dt><dd>Completed the 5 m course down and back (10 m total) in about a minute, staying upright the whole way with no parts breaking, and earned full credit. It drifted slightly to one side on each leg, likely from uneven fin grip or slightly misaligned rear wheels; rubber pads on the fin tips and better wheel alignment would be the next fix.</dd></div>
         </dl>
         </details>
-        <p class="report" hidden><a href="reports/Mudskipper_Report.pdf">Read the full technical report (PDF)</a></p>
+        <p class="report"><a href="reports/Mudskipper_Report.pdf" target="_blank" rel="noopener">Read the full technical report (PDF)</a></p>
       </div>
       <div class="pics">
         <img class="cad" src="img/mudskipper-cad.jpg" alt="Inventor CAD model of the mudskipper robot with gear train and fins">
@@ -468,7 +468,7 @@ details.more>summary:focus-visible{outline:2px solid var(--acc);outline-offset:4
           <div><dt>Result</dt><dd>The final chair weighs 490 g, within 1% of the 486 g my CAD model predicted. Over at least five sittings it held people up to 185 lb, above the 176 lb (80 kg) design load, with no cracking and no joints loosening. My professor tested it last and estimated it could take about 40 lb more.</dd></div>
         </dl>
         </details>
-        <p class="report" hidden><a href="reports/Chair_Report.pdf">Read the full technical report (PDF)</a></p>
+        <p class="report"><a href="reports/Chair_Report.pdf" target="_blank" rel="noopener">Read the full technical report (PDF)</a></p>
       </div>
       <div class="pics two">
         <img src="img/chair-frame.jpg" alt="Crossed-leg frame of the foam core chair before the seat">
@@ -619,7 +619,6 @@ details.more>summary:focus-visible{outline:2px solid var(--acc);outline-offset:4
   lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
 
-  document.querySelectorAll('.report a').forEach((a) => { fetch(a.getAttribute('href'), { method: 'HEAD' }).then((r) => { if (r.ok) a.parentElement.hidden = false; }).catch(() => {}); });
   fetch('media/wing.glb', { method: 'HEAD' }).then((r) => {
     if (!r.ok) return;
     const sc = document.createElement('script');

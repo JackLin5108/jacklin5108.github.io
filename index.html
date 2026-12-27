@@ -38,6 +38,7 @@ function imgFallback(i){var exts=['png','jpg','jpeg','PNG','JPG'];var k=+(i.data
     <a class="brand" href="#top">Jack Lin</a>
     <div class="links">
       <a href="#wing">Rear wing</a>
+      <a href="#coastdown">Coastdown</a>
       <a href="#mudskipper">Mudskipper</a>
       <a href="#trebuchet">Trebuchet</a>
       <a href="#chair">Chair</a>
@@ -100,7 +101,7 @@ function imgFallback(i){var exts=['png','jpg','jpeg','PNG','JPG'];var k=+(i.data
     <figcaption><a href="#wing"><b>Rear wing CFD study</b><span>+94 lbf downforce for +16 lbf drag at 70 mph</span></a></figcaption>
   </figure>
   <div class="strip">
-    <a class="shot" href="#wing"><img src="img/wing/Camry_Wing_Render.png" onerror="imgFallback(this)" alt="Render of the Camry with the S1223 rear wing"><span class="cap"><b>+94 lbf</b><span>Rear wing downforce, CFD at 70 mph</span></span></a>
+    <a class="shot" href="#coastdown"><img src="img/coastdown_speed.png" alt="Coastdown speed-versus-time plot for the Camry" style="object-fit:contain;background:#fff"><span class="cap"><b>1.6–1.8×</b><span>Longer to slow down in Neutral than in Drive</span></span></a>
     <a class="shot" href="#mudskipper"><img src="img/mudskipper-top.jpg" alt="Mudskipper walking robot with white fins and an Arduino on top"><span class="cap"><b>1 servo</b><span>Drives the whole mudskipper gait</span></span></a>
     <a class="shot" href="#trebuchet"><img src="img/trebuchet-photo.jpg" alt="Cardboard trebuchet set up on a campus lawn" style="object-position:50% 70%"><span class="cap"><b>13 m</b><span>Trebuchet throw, 27 g projectile</span></span></a>
     <a class="shot" href="#chair"><img src="img/chair-seat.jpg" alt="Laser-cut foam core chair with a rounded seat" style="object-position:50% 40%"><span class="cap"><b>185 lb</b><span>Held by a 490 g chair, glue-free</span></span></a>
@@ -322,11 +323,7 @@ details.more>summary:focus-visible{outline:2px solid var(--acc);outline-offset:4
           <div class="bar"><span>Hand calc</span><i style="width:7.4%"></i><b>7.0 lbf</b></div>
           <div class="bar"><span>CFD</span><i class="c" style="width:17%"></i><b>16 lbf</b></div>
         </div>
-        <p>Two reasons explain the gap:</p>
-        <ul>
-          <li><strong>Wing–body interaction.</strong> The hand calc treats the wing alone. On the car, the wing also changes the flow over the trunk and in the wake.</li>
-          <li><strong>Flow separation.</strong> The close-up shows separation along the rear half of the wing's underside, which a 2D airfoil calc doesn't capture. Air under the wing runs at 40–55 m/s and above it at 20–25 m/s, and the wake leaves the trailing edge angled upward.</li>
-        </ul>
+        <p>The hand calculation covers an isolated wing. The CFD difference also includes how the wing changes the flow over the car, which likely explains the extra downforce. Flow separation under the wing likely adds drag. I could not separate the two effects in this model.</p>
       
 <figure class="one"><img src="img/wing/plan_wing_side_profile.png" onerror="imgFallback(this)" alt="Centerline velocity slice of the whole car with the wing"><figcaption>Centerline velocity, whole car with wing</figcaption></figure>
         <div class="pair" style="margin-top:14px">
@@ -356,7 +353,7 @@ details.more>summary:focus-visible{outline:2px solid var(--acc);outline-offset:4
         <ul>
           <li><strong>Tuft test:</strong> yarn tufts on the rear window and trunk, filmed from the back seat at 30, 45 and 55 mph with a separate driver, to check attached vs. separated flow against the CFD.</li>
           <li><strong>Ride height at speed:</strong> first calibrate by adding known weights in the trunk and measuring how far the rear drops (N per mm). Then measure rear ride height at 70 mph with and without the wing to get downforce, and compare it to 94 lbf.</li>
-          <li><strong>Coastdown:</strong> 70 to 30 mph in both directions with GPS logging, to get the drag difference and compare it to +16 lbf.</li>
+          <li><strong>Coastdown:</strong> Planned: baseline coastdown of the car without a wing, 55 to 20 mph, in both directions with GPS logging, to compare measured Cd with the CFD value of 0.18.</li>
         </ul>
         <p><strong>What I'd do differently:</strong> get real test data from the car itself, starting with the calibrated ride-height test, since it's the most direct check of the downforce number.</p>
       
@@ -384,6 +381,75 @@ details.more>summary:focus-visible{outline:2px solid var(--acc);outline-offset:4
       <div><small>Drag added</small><strong>+16 lbf</strong></div>
       <div><small>Test speed</small><strong>70 mph</strong></div>
       <div><small>Wing angle</small><strong>6°</strong></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.coast figure{margin:4px 0 14px}
+.coast figure img{width:100%;height:auto;border:1px solid var(--rule);background:#fff;cursor:zoom-in}
+.coast figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+</style>
+<section class="proj coast" id="coastdown" aria-labelledby="h-coast">
+  <div class="wrap">
+    <div class="head"><h2 id="h-coast">Coastdown pilot test, 2018 Toyota Camry</h2><span class="tag">Personal project · Dec 2026</span></div>
+    <p class="sub">phyphox (phone GPS), MATLAB</p>
+
+    <div class="step">
+      <h3><span class="k">The question</span>How much does engine braking slow my car?</h3>
+      <div>
+        <p>I set out to do a coastdown test, where you shift to Neutral and record how the car slows down. On my first runs I forgot to shift and left the car in Drive. I kept that data because it gave me something to compare: the same car slowing down with and without engine braking.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="k">The test</span>Three runs on a country road</h3>
+      <div>
+        <p>I let the car coast from about 55 to 20 mph with my foot off the gas, while my phone logged GPS speed once per second. I used three runs: one in Drive and two in Neutral, one in each direction. I left out a fourth run because it was on a different road.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="k">The result</span>30 seconds in Drive, 46 to 53 in Neutral</h3>
+      <div>
+        <figure><img src="img/coastdown_speed.png" alt="Speed after passing 50 mph for the Drive run and the two Neutral runs"><figcaption>Speed after passing 50 mph. Each point is one GPS reading.</figcaption></figure>
+        <div class="tbl"><table>
+          <thead><tr><th>Run</th><th>Direction</th><th class="n">Time from 50 to 25 mph</th></tr></thead>
+          <tbody>
+            <tr><td>Drive</td><td>South</td><td class="n">29.6 s</td></tr>
+            <tr><td>Neutral</td><td>North</td><td class="n">46.4 s</td></tr>
+            <tr><td>Neutral</td><td>South</td><td class="n">53.4 s</td></tr>
+          </tbody>
+        </table></div>
+        <p>In Neutral, the car took 1.6 to 1.8 times as long to slow down. In Drive, the engine and transmission were still holding it back.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="k">The problem</span>My two Neutral runs didn't match</h3>
+      <div>
+        <figure><img src="img/coastdown_road.png" alt="Road height during the two Neutral runs"><figcaption>Road height during the two Neutral runs. They only partly covered the same stretch.</figcaption></figure>
+        <p>The Neutral runs were 7 seconds apart. When I plotted where each one happened, I saw that they covered different parts of a road that wasn't flat. My phone's altitude also disagreed by 1 to 2 m at the same spot, so I couldn't correct for the slope reliably. That is why I don't report a drag coefficient.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="k">Next time</span>What I would change</h3>
+      <div>
+        <ul>
+          <li>Run both directions over the same stretch, so the slope cancels out</li>
+          <li>Do at least three runs each way</li>
+          <li>Set all four tires to the same cold pressure (mine ranged from 36 to 39 psi)</li>
+          <li>Use a checklist, so I don't forget to shift</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <div><small>Drive, 50 to 25 mph</small><strong>29.6 s</strong></div>
+      <div><small>Neutral, 50 to 25 mph</small><strong>46.4–53.4 s</strong></div>
+      <div><small>Usable runs</small><strong>3</strong></div>
+      <div><small>GPS logging</small><strong>1 Hz</strong></div>
     </div>
   </div>
 </section>
@@ -608,7 +674,7 @@ details.more>summary:focus-visible{outline:2px solid var(--acc);outline-offset:4
   const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbClose = document.getElementById('lbClose');
   let lastFocus = null;
   const closeLb = () => { lb.hidden = true; lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); };
-  document.querySelectorAll('.proj .pics img, .wing .pair img, .wing .one img, .wing .plots img').forEach((img) => {
+  document.querySelectorAll('.proj .pics img, .wing .pair img, .wing .one img, .wing .plots img, .coast figure img').forEach((img) => {
     img.classList.add('zoomable');
     img.tabIndex = 0;
     const open = () => { if (!img.currentSrc && !img.src) return; lastFocus = img; lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.hidden = false; lbClose.focus(); };
